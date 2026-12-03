@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เพื่อนข้างใจ — พื้นที่ดูแลใจและผ่อนคลาย</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Noto Sans Thai', system-ui, -apple-system, sans-serif;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #f0f7ff 0%, #fdf8f3 100%);
+      color: #1e293b;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+    }
+    .hub-container {
+      width: 100%;
+      max-width: 480px;
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 28px 22px 32px;
+      box-shadow: 0 12px 32px rgba(30, 41, 59, 0.08);
+      border: 1px solid #e2e8f0;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: #2563eb;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .subtitle {
+      margin: 0 0 24px;
+      font-size: 0.95rem;
+      color: #64748b;
+      line-height: 1.5;
+    }
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .menu-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-decoration: none;
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 1.5px solid transparent;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      text-align: left;
+    }
+    .menu-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+    .menu-card:active {
+      transform: scale(0.98);
+    }
+    .icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      flex-shrink: 0;
+    }
+    .menu-info {
+      flex: 1;
+    }
+    .menu-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0 0 2px;
+    }
+    .menu-desc {
+      font-size: 0.84rem;
+      margin: 0;
+      opacity: 0.85;
+    }
+    .arrow {
+      font-size: 1.2rem;
+      font-weight: 700;
+      opacity: 0.6;
+    }
+
+    .card-game {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #78350f;
+    }
+    .card-game .icon-box { background: #fef3c7; }
+
+    .card-mood {
+      background: #eef2ff;
+      border-color: #c7d2fe;
+      color: #312e81;
+    }
+    .card-mood .icon-box { background: #e0e7ff; }
+
+    .card-music {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #064e3b;
+    }
+    .card-music .icon-box { background: #d1fae5; }
+
+    .card-art {
+      background: #fff1f2;
+      border-color: #fecdd3;
+      color: #881337;
+    }
+    .card-art .icon-box { background: #ffe4e6; }
+
+    footer {
+      margin-top: 24px;
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="hub-container">
+    <span class="badge">💛 เพื่อนข้างใจ</span>
+    <h1>เลือกกิจกรรมผ่อนคลาย</h1>
+    <p class="subtitle">รวมกิจกรรมดูแลใจ เล่นเกม ฟังเพลง และศิลปะบำบัด<br>เลือกเมนูที่ต้องการด้านล่างได้เลย</p>
+
+    <div class="menu-list">
+      <a href="https://wongwatthana.github.io/GAME/" class="menu-card card-game">
+        <div class="icon-box">🎮</div>
+        <div class="menu-info">
+          <div class="menu-title">เกมพาเพลิน</div>
+          <p class="menu-desc">เกมจับผิดภาพ & เกมลากเลขจับคู่ภาพ</p>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+
+      <a href="https://wongwatthana.github.io/Feeling/" class="menu-card card-mood">
+        <div class="icon-box">⛅</div>
+        <div class="menu-info">
+          <div class="menu-title">Mood Space บันทึกอารมณ์</div>
+          <p class="menu-desc">พื้นที่ปลอดภัยสำหรับบันทึกและทบทวนความรู้สึก</p>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+
+      <a href="https://spiffy-lokum-51884f.netlify.app/" class="menu-card card-music">
+        <div class="icon-box">🎵</div>
+        <div class="menu-info">
+          <div class="menu-title">Music Relaxation</div>
+          <p class="menu-desc">ฟังเพลงเบาๆ สบายใจ ช่วยผ่อนคลายความเครียด</p>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+
+      <a href="https://sites.google.com/view/art-therapy12/full-page-embed" class="menu-card card-art">
+        <div class="icon-box">🎨</div>
+        <div class="menu-info">
+          <div class="menu-title">ศิลปะบำบัดระบายสี</div>
+          <p class="menu-desc">เกมจิ้มระบายสีตามตารางตัวเลข 12 ภาพ</p>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+    </div>
+
+    <footer>ดูแลใจไปด้วยกันทุกวัน • เพื่อนข้างใจ</footer>
+  </div>
+</body>
+</html>
