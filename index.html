@@ -69,6 +69,8 @@
       border: 1.5px solid transparent;
       transition: transform 0.16s ease, box-shadow 0.16s ease;
       text-align: left;
+      cursor: pointer;
+      width: 100%;
     }
     .menu-card:hover {
       transform: translateY(-2px);
@@ -106,27 +108,7 @@
       opacity: 0.6;
     }
 
-    .card-game {
-      background: #fffbeb;
-      border-color: #fde68a;
-      color: #78350f;
-    }
-    .card-game .icon-box { background: #fef3c7; }
-
-    .card-mood {
-      background: #eef2ff;
-      border-color: #c7d2fe;
-      color: #312e81;
-    }
-    .card-mood .icon-box { background: #e0e7ff; }
-
-    .card-music {
-      background: #ecfdf5;
-      border-color: #a7f3d0;
-      color: #064e3b;
-    }
-    .card-music .icon-box { background: #d1fae5; }
-
+    /* 1. ศิลปะบำบัดใจ */
     .card-art {
       background: #fff1f2;
       border-color: #fecdd3;
@@ -134,10 +116,124 @@
     }
     .card-art .icon-box { background: #ffe4e6; }
 
+    /* 2. ขยับกายและหายใจ */
+    .card-body {
+      background: #eef2ff;
+      border-color: #c7d2fe;
+      color: #312e81;
+    }
+    .card-body .icon-box { background: #e0e7ff; }
+
+    /* 3. ดนตรีประคองใจ */
+    .card-music {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #064e3b;
+    }
+    .card-music .icon-box { background: #d1fae5; }
+
+    /* 4. เกมพาเพลิน */
+    .card-game {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #78350f;
+    }
+    .card-game .icon-box { background: #fef3c7; }
+
     footer {
       margin-top: 24px;
       font-size: 0.8rem;
       color: #94a3b8;
+    }
+
+    /* หน้าต่างย่อยเลือกคลิป ขยับกายและหายใจ */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      backdrop-filter: blur(4px);
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+      text-align: center;
+      animation: popIn 0.18s ease-out;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .modal-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1e1b4b;
+      margin: 0 0 6px;
+    }
+    .modal-sub {
+      font-size: 0.88rem;
+      color: #64748b;
+      margin: 0 0 18px;
+    }
+    .video-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .video-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #eef2ff;
+      border: 1.5px solid #c7d2fe;
+      color: #312e81;
+      text-decoration: none;
+      padding: 14px 16px;
+      border-radius: 16px;
+      text-align: left;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .video-btn:hover {
+      background: #e0e7ff;
+      transform: translateY(-1px);
+    }
+    .play-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #4f46e5;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .close-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 14px;
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .close-btn:hover {
+      background: #e2e8f0;
     }
   </style>
 </head>
@@ -145,9 +241,40 @@
   <div class="hub-container">
     <span class="badge">💛 เพื่อนข้างใจ</span>
     <h1>เลือกกิจกรรมผ่อนคลาย</h1>
-    <p class="subtitle">รวมกิจกรรมดูแลใจ เล่นเกม ฟังเพลง และศิลปะบำบัด<br>เลือกเมนูที่ต้องการด้านล่างได้เลย</p>
+    <p class="subtitle">รวมกิจกรรมดูแลใจ ศิลปะ ขยับกาย ฟังเพลง และเล่นเกม<br>เลือกเมนูที่ต้องการด้านล่างได้เลย</p>
 
     <div class="menu-list">
+      <!-- 1. ศิลปะบำบัดใจ -->
+      <a href="https://sites.google.com/view/art-therapy12/full-page-embed" class="menu-card card-art">
+        <div class="icon-box">🎨</div>
+        <div class="menu-info">
+          <div class="menu-title">ศิลปะบำบัดใจ</div>
+          <p class="menu-desc">เกมจิ้มระบายสีตามตารางตัวเลข 12 ภาพ</p>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+
+      <!-- 2. ขยับกายและหายใจ -->
+      <button type="button" onclick="openBodyModal()" class="menu-card card-body">
+        <div class="icon-box">🧘‍♀️</div>
+        <div class="menu-info">
+          <div class="menu-title">ขยับกายและหายใจ</div>
+          <p class="menu-desc">วิดีโอยืดเหยียดร่างกายและฝึกหายใจคลายเครียด (2 คลิป)</p>
+        </div>
+        <span class="arrow">›</span>
+      </button>
+
+      <!-- 3. ดนตรีประคองใจ -->
+      <a href="https://spiffy-lokum-51884f.netlify.app/" class="menu-card card-music">
+        <div class="icon-box">🎵</div>
+        <div class="menu-info">
+          <div class="menu-title">ดนตรีประคองใจ</div>
+          <p class="menu-desc">ฟังเพลงเบาๆ สบายใจ ช่วยผ่อนคลายความเครียด</p>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+
+      <!-- 4. เกมพาเพลิน -->
       <a href="https://wongwatthana.github.io/GAME/" class="menu-card card-game">
         <div class="icon-box">🎮</div>
         <div class="menu-info">
@@ -156,36 +283,46 @@
         </div>
         <span class="arrow">›</span>
       </a>
-
-      <a href="https://wongwatthana.github.io/Feeling/" class="menu-card card-mood">
-        <div class="icon-box">⛅</div>
-        <div class="menu-info">
-          <div class="menu-title">Mood Space บันทึกอารมณ์</div>
-          <p class="menu-desc">พื้นที่ปลอดภัยสำหรับบันทึกและทบทวนความรู้สึก</p>
-        </div>
-        <span class="arrow">›</span>
-      </a>
-
-      <a href="https://spiffy-lokum-51884f.netlify.app/" class="menu-card card-music">
-        <div class="icon-box">🎵</div>
-        <div class="menu-info">
-          <div class="menu-title">Music Relaxation</div>
-          <p class="menu-desc">ฟังเพลงเบาๆ สบายใจ ช่วยผ่อนคลายความเครียด</p>
-        </div>
-        <span class="arrow">›</span>
-      </a>
-
-      <a href="https://sites.google.com/view/art-therapy12/full-page-embed" class="menu-card card-art">
-        <div class="icon-box">🎨</div>
-        <div class="menu-info">
-          <div class="menu-title">ศิลปะบำบัดระบายสี</div>
-          <p class="menu-desc">เกมจิ้มระบายสีตามตารางตัวเลข 12 ภาพ</p>
-        </div>
-        <span class="arrow">›</span>
-      </a>
     </div>
 
     <footer>ดูแลใจไปด้วยกันทุกวัน • เพื่อนข้างใจ</footer>
   </div>
+
+  <!-- หน้าต่างเลือกคลิป ขยับกายและหายใจ -->
+  <div id="bodyModal" class="modal-backdrop" onclick="if(event.target === this) closeBodyModal()">
+    <div class="modal-box">
+      <h2 class="modal-title">🧘‍♀️ ขยับกายและหายใจ</h2>
+      <p class="modal-sub">เลือกคลิปวิดีโอที่ต้องการรับชมได้เลยครับ</p>
+
+      <div class="video-links">
+        <a href="https://youtu.be/DUAA7r5bYLw?si=LkF9uiz-KrU2HI_4" target="_blank" rel="noopener" class="video-btn">
+          <div class="play-badge">▶</div>
+          <div>
+            <div class="menu-title">คลิปที่ 1 : ขยับกายผ่อนคลาย</div>
+            <p class="menu-desc">กดเพื่อเปิดรับชมวิดีโอบน YouTube</p>
+          </div>
+        </a>
+
+        <a href="https://youtu.be/SZRNo53cjAE?si=0AusTxCMt9WDVRqj" target="_blank" rel="noopener" class="video-btn">
+          <div class="play-badge">▶</div>
+          <div>
+            <div class="menu-title">คลิปที่ 2 : ฝึกหายใจดูแลใจ</div>
+            <p class="menu-desc">กดเพื่อเปิดรับชมวิดีโอบน YouTube</p>
+          </div>
+        </a>
+      </div>
+
+      <button type="button" onclick="closeBodyModal()" class="close-btn">ปิดหน้าต่าง</button>
+    </div>
+  </div>
+
+  <script>
+    function openBodyModal() {
+      document.getElementById('bodyModal').classList.add('open');
+    }
+    function closeBodyModal() {
+      document.getElementById('bodyModal').classList.remove('open');
+    }
+  </script>
 </body>
 </html>
